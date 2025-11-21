@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly-Beyond</title>
+     <!-- font google link -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    <!-- file swiper  -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css"/>
+    <!-- file normalize  -->
+    <link rel="stylesheet" href="./CSS/normalize.css">
+    <!-- file font awesome  -->
+    <link rel="stylesheet" href="./CSS/all.min.css">
+    <!-- file main style  -->
+    <link rel="stylesheet" href="./CSS/main.css">
+    <link rel="shortcut icon" href="images/plane.avif" type="image/x-icon">
+</head>
+<body>
+    <!-- Travel Loader -->
+    <div class="travel-loader" id="travelLoader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <h1>Fly<span>Beyond</span></h1>
+            </div>
+            <div class="travel-scene">
+                <div class="clouds">
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                    <div class="cloud cloud-3"></div>
+                </div>
+                <div class="plane-container">
+                    <i class="fas fa-plane-departure"></i>
+                    <div class="plane-shadow"></div>
+                </div>
+                <div class="destinations">
+                    <div class="destination" style="animation-delay: 0s;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Hunza Valley</span>
+                    </div>
+                    <div class="destination" style="animation-delay: 1s;">
+                        <i class="fas fa-mountain"></i>
+                        <span>Naran Kaghan</span>
+                    </div>
+                    <div class="destination" style="animation-delay: 2s;">
+                        <i class="fas fa-water"></i>
+                        <span>Clifton Beach</span>
+                    </div>
+                </div>
+            </div>
+            <div class="loader-text">
+                <h2>Preparing Your Adventure</h2>
+                <p class="typing-effect">Discovering amazing destinations...</p>
+            </div>
+            <div class="loader-bar-container">
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
+                </div>
+                <div class="percentage-text">0%</div>
+            </div>
+        </div>
+    </div>
+    <!-- header section starts  -->
+    <header>
+        <div id="menu-bar" class="fas fa-bars"></div>
+        <a href="#" class="logo"><span>F</span>ly <span>B</span>eyond</a>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#book">Book</a>
+            <a href="#packages">Packages</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#review">review</a>
+            <a href="#contact">contact</a>
+        </nav>
+
+        <div class="icons">
+            <i class="fas fa-user" id="login-btn"></i>
+        </div>
+    </header>
+    <!-- header section ends  -->
+
+    <!-- login form container  -->
+    <div class="login-form-container">
+        <i class="fas fa-times" id="form-close"></i>
+        
+        <!-- Login Form -->
+        <div id="loginFormDiv">
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <h3>login</h3>
+                <input type="email" class="box" placeholder="enter your email" id="loginEmail" required>
+                <input type="password" class="box" placeholder="enter your password" id="loginPassword" required>
+                <input class="btn" type="submit" value="login now">
+                <input type="checkbox" name="" id="remember">
+                <label for="remember">remember me</label>
+                <p>forget password? <a href="#" onclick="handleForgotPassword(); return false;">click here</a></p>
+                <p>don't have an account? <a href="#" onclick="toggleForms(); return false;">register now</a></p>
+                <p class="logout-link" style="display: none;"><a href="#" onclick="handleLogout(); return false;">logout</a></p>
+            </form>
+        </div>
+        
+        <!-- Register Form -->
+        <div id="registerFormDiv" class="hidden">
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <h3>register</h3>
+                <input type="email" class="box" placeholder="enter your email" id="registerEmail" required>
+                <input type="password" class="box" placeholder="enter your password (min 6 characters)" id="registerPassword" required minlength="6">
+                <input type="password" class="box" placeholder="confirm your password" id="registerConfirmPassword" required>
+                <input class="btn" type="submit" value="register now">
+                <p>already have an account? <a href="#" onclick="toggleForms(); return false;">login now</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- home section starts  -->
+    <section class="home" id="home">
+        <div class="content">
+            <h3>adventure is worthwhile</h3>
+            <p>discover new places with us, adventure awaitss</p>
+            <a href="#packages" class="btn btn-protected" data-action="discover packages">discover more</a>
+        </div>
+
+        <div class="controls">
+            <span class="vid-btn active" data-src="images/vid-1.mp4"></span>
+            <span class="vid-btn" data-src="images/vid-2.mp4"></span>
+            <span class="vid-btn" data-src="images/vid-3.mp4"></span>
+            <span class="vid-btn" data-src="images/vid-4.mp4"></span>
+            <span class="vid-btn" data-src="images/vid-5.mp4"></span>
+        </div>
+        <div class="video-container">
+            <video src="images/vid-1.mp4" id="video-slider" loop autoplay muted></video>
+        </div>
+
+
+
+    </section>
+    <!-- home section ends  -->
+
+    <!-- book section starts  -->
+     <section class="book" id="book">
+
+         <h1 class="heading">
+             <span>b</span>
+             <span>o</span>
+             <span>o</span>
+             <span>k</span>
+             <span class="space"></span>
+             <span>n</span>
+             <span>o</span>
+             <span>w</span>
+         </h1>
+
+         <div class="row">
+             <div class="image">
+                 <img src="images/book-img.svg" alt="">
+             </div>
+ 
+         <form action="" id="bookingForm">
+
+             <div class="inputBox">
+                 <h3>departure from</h3>
+                 <select id="bookDeparture" required>
+                     <option value="">Select departure city</option>
+                     <option value="Karachi">Karachi</option>
+                     <option value="Lahore">Lahore</option>
+                     <option value="Islamabad">Islamabad</option>
+                     <option value="Rawalpindi">Rawalpindi</option>
+                     <option value="Faisalabad">Faisalabad</option>
+                     <option value="Multan">Multan</option>
+                     <option value="Hyderabad">Hyderabad</option>
+                     <option value="Peshawar">Peshawar</option>
+                     <option value="Quetta">Quetta</option>
+                 </select>
+             </div>
+             <div class="inputBox">
+                 <h3>destination</h3>
+                 <select id="bookDestination" required>
+                     <option value="">Select destination</option>
+                     <optgroup label="Northern Pakistan">
+                         <option value="Hunza Valley">Hunza Valley</option>
+                         <option value="Skardu">Skardu</option>
+                         <option value="Naran Kaghan">Naran Kaghan</option>
+                         <option value="Swat Valley">Swat Valley</option>
+                         <option value="Fairy Meadows">Fairy Meadows</option>
+                         <option value="Gilgit">Gilgit</option>
+                         <option value="Chitral">Chitral</option>
+                         <option value="Khunjerab Pass">Khunjerab Pass (China Border)</option>
+                         <option value="Astore Valley">Astore Valley</option>
+                         <option value="Neelum Valley">Neelum Valley</option>
+                     </optgroup>
+                     <optgroup label="Central Pakistan">
+                         <option value="Murree">Murree</option>
+                         <option value="Nathia Gali">Nathia Gali</option>
+                         <option value="Patriata">Patriata (New Murree)</option>
+                         <option value="Khewra Salt Mines">Khewra Salt Mines</option>
+                         <option value="Katas Raj">Katas Raj Temples</option>
+                     </optgroup>
+                     <optgroup label="Southern Pakistan">
+                         <option value="Port Grand Karachi">Port Grand Karachi</option>
+                         <option value="Mohatta Palace">Mohatta Palace</option>
+                         <option value="Clifton Beach">Clifton Beach</option>
+                         <option value="Malam Jabba">Malam Jabba</option>
+                     </optgroup>
+                     <optgroup label="Historical Sites">
+                         <option value="Mohenjo Daro">Mohenjo Daro</option>
+                         <option value="Taxila">Taxila</option>
+                         <option value="Lahore Fort">Lahore Fort</option>
+                         <option value="Badshahi Mosque">Badshahi Mosque</option>
+                         <option value="Makli Necropolis">Makli Necropolis</option>
+                     </optgroup>
+                     <optgroup label="Desert & Plains">
+                         <option value="Cholistan Desert">Cholistan Desert</option>
+                         <option value="Thar Desert">Thar Desert</option>
+                         <option value="Deosai National Park">Deosai National Park</option>
+                     </optgroup>
+                 </select>
+             </div>
+             <div class="inputBox">
+                 <h3>how many</h3>
+                 <input type="number" placeholder="Number of guests" id="bookGuests" min="1" required>
+             </div>
+             <div class="inputBox">
+                 <h3>whatsapp number</h3>
+                 <input type="tel" placeholder="+92 300 1234567" id="bookWhatsapp" required>
+             </div>
+             <div class="inputBox">
+                 <h3>arrival</h3>
+                 <input type="date" id="bookArrival" required>
+             </div>
+             <div class="inputBox">
+                 <h3>leaving</h3>
+                 <input type="date" id="bookLeaving" required>
+             </div>
+             <input type="submit" class="btn" value="book now">
+         </form>
+        </div>
+     </section>
+    <!-- book section ends  -->
+
+
+    <!-- Packages section starts  -->
+    <section class="packages" id="packages">
+
+        <h1 class="heading">
+            <span>p</span>
+            <span>a</span>
+            <span>c</span>
+            <span>k</span>
+            <span>a</span>
+            <span>g</span>
+            <span>e</span>
+            <span>s</span>
+        </h1>
+
+        <div class="box-container">
+            <div class="box">
+                <img src="images/p-1.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>Port Grand Pakistan </h3>
+                    <p>Port Grand Food and Drink and Entertainment Complex is a recreational area built in Karachi, Sindh, Pakistan.</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 25,200 <span>PKR 33,600</span></div>
+                    <a href="package.html?package=Port%20Grand%20Pakistan" class="btn">book now </a>
+                </div>
+            </div>
+            <div class="box">
+                <img src="images/p-2.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>Hunza Valley </h3>
+                    <p>The valley surrounding the Hunza River is home to some of the world’s best treks, with trail lengths ranging from a few hours.</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 35,200 <span>PKR 39,600</span></div>
+                    <a href="package.html?package=Hunza%20Valley" class="btn">book now </a>
+                </div>
+            </div>
+            <div class="box">
+                <img src="images/p-3.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>Deosai National Park </h3>
+                    <p>Though I’m not one! As the world’s second-highest plateau, it offered a mesmerizing blend of vibrant flowers.</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 28,200 <span>PKR 32,000</span></div>
+                    <a href="package.html?package=Deosai%20National%20Park" class="btn">book now </a>
+                </div>
+            </div>
+            <div class="box">
+                <img src="images/p-4.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>Khewra Salt Mine </h3>
+                    <p>Khewra Salt Mines offers a tourist resort with a reception, walkways, souvenir shop, electric trains, and unique features like a salt mosque and brine ponds.</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 20,000 <span>PKR 27,500</span></div>
+                    <a href="package.html?package=Khewra%20Salt%20Mine" class="btn">book now </a>
+                </div>
+            </div>
+            <div class="box">
+                <img src="images/p-5.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>Fairy Meadows </h3>
+                    <p>Fairy Meadows is a beautiful alpine grassland in Pakistan's Gilgit-Baltistan region, known for its lush greenery and stunning views of Nanga Parbat.</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 28,200 <span>PKR 35,000</span></div>
+                    <a href="package.html?package=Fairy%20Meadows" class="btn">book now </a>
+                </div>
+            </div>
+            <div class="box">
+                <img src="images/p-6.jpg" alt="">
+                <div class="content">
+                    <h3> <i class="fas fa-map-marker-alt"></i>China Border </h3>
+                    <p>It is the world's highest paved international border crossing and connects Pakistan's Gilgit-Baltistan region to China's Xinjiang region via the Karakoram Highway. </p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="price">PKR 35,000 <span>PKR 40,500</span></div>
+                    <a href="package.html?package=China%20Border" class="btn">book now </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Packages section ends  -->
+
+    <!-- services section starts  -->
+     <section class="services" id="services">
+        <h1 class="heading">
+            <span>s</span>
+            <span>e</span>
+            <span>r</span>
+            <span>v</span>
+            <span>i</span>
+            <span>c</span>
+            <span>e</span>
+            <span>s</span>
+        </h1>
+
+        <div class="box-container">
+            <div class="box">
+                    <i class="fas fa-hotel"></i>
+                    <h3>Cheap hotels</h3>
+                    <p>Discover Delicious & Affordable Food Flavours Of Every City You Visit. We Connect You With Top Restaurants And Unique Street Food Experiences.  Best Prices Guaranteed with Deals, Special Member Prices!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Affordable food and drinks</h3>
+                    <p>Enjoy delicious foods and traditional flavours of every city you visit. We connect you with top restaurants and unique street food experiences!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Safety guide</h3>
+                    <p>Travel With Confidence! Our Expert Tour Guide Will Lead You Through Destinations Planning, From Local Insights, Offering Local Insights, And Complete Trip Management — Your Adventure, Guided The Covered!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-map-location"></i>
+                    <h3>Tour Guider</h3>
+                    <p>From tour support to complete travel management — we got you covered. From the heights of the Hindu Kush and the Gilgit Himalayas to the Mughlai cityscapes and throbbing port metropolises of modern Pakistan!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-plane"></i>
+                    <h3>fastest travel</h3>
+                    <p>Book flights, hotels, and tours in just a few clicks!
+Fast service, best prices, no hidden charges — guaranteed!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-hiking"></i>
+                    <h3>adventures</h3>
+                    <p>Hiking, camping, sky-diving, and more!
+Adventure packages for those who like to live life to the fullest!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-camera"></i>
+                    <h3>Photography Tours</h3>
+                    <p>Capture stunning moments with our professional photography tours! Expert guidance, best locations, and perfect lighting — create memories that last forever!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h3>Beach Activities</h3>
+                    <p>Enjoy water sports, beach volleyball, and sunset cruises! Professional instructors, quality equipment, and unforgettable coastal experiences await you!</p>
+            </div>
+            <div class="box">
+                    <i class="fas fa-mosque"></i>
+                    <h3>Cultural Heritage Tours</h3>
+                    <p>Explore Pakistan's rich history and culture! Visit ancient forts, mosques, and bazaars with knowledgeable local guides who bring history to life!</p>
+            </div>
+
+        </div>
+     </section>
+    <!-- services section ends  -->
+
+<!-- gallery section starts  -->
+<section class="gallery" id="gallery">
+    <h1 class="heading">
+        <span>g</span>
+        <span>a</span>
+        <span>l</span>
+        <span>l</span>
+        <span>e</span>
+        <span>r</span>
+        <span>y</span>
+    </h1>
+    <div class="box-container">
+        <div class="box">
+            <img src="./images/g-1.jpg" alt="">
+            <div class="content">
+                <h3>Tropical Island</h3>
+                <p>Snowy peaks, crystal rivers and pure paradise scenes.</p>
+                <a href="gallery-detail.html?category=Tropical Island
+" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-2.jpg" alt="">
+            <div class="content">
+                <h3>Beach Tours</h3>
+                <p>Karachi’s famous beach – sunsets, sea breeze & chai vibes.</p>
+                <a href="gallery-detail.html?category=Beach Tours" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-3.jpg" alt="">
+            <div class="content">
+                <h3>Historical Sites</h3>
+                <p>World’s oldest civilization right here in Sindh!</p>
+                <a href="gallery-detail.html?category=Historical Sites" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-4.jpg" alt="">
+            <div class="content">
+                <h3>Trekking & Mountain Exploration</h3>
+                <p>Misty mountains and adventure trails for explorers.</p>
+                <a href="gallery-detail.html?category=Trekking%20%26%20Mountain%20Exploration" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-5.jpg" alt="">
+            <div class="content">
+                <h3>Best Landmarks</h3>
+                <p>The heart of Lahore’s history and patriotism.</p>
+                <a href="gallery-detail.html?category=Best Landmarks" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-6.jpg" alt="">
+            <div class="content">
+                <h3>Coastal Adventures</h3>
+                <p>Pristine blue beaches and breathtaking coastal roads.</p>
+                <a href="gallery-detail.html?category=Coastal Adventures" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="./images/g-7.jpg" alt="">
+            <div class="content">
+                <h3>Hot Air Balloon Rides</h3>
+                <p>Sky-high mountains & hot-air adventure feels!</p>
+                <a href="gallery-detail.html?category=Hot Air Balloon Rides" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-8.jpg" alt="">
+            <div class="content">
+                <h3>Camping & Outdoor</h3>
+                <p>Forests, rivers & perfect starry night camping spots.</p>
+                <a href="gallery-detail.html?category=Camping%20%26%20Outdoor" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+        <div class="box">
+            <img src="./images/g-9.jpg" alt="">
+            <div class="content">
+                <h3>Amazing Pakistani views</h3>
+                <p>Discover the lands lost in time.</p>
+                <a href="gallery-detail.html?category=Amazing%20Pakistani%20views" class="btn" target="_blank">see more</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- gallery section ends  -->
+
+
+<section class="review" id="review">
+        <h1 class="heading">
+            <span>r</span>
+            <span>e</span>
+            <span>v</span>
+            <span>i</span>
+            <span>e</span>
+            <span>w</span>
+        </h1>
+
+        <div class="swiper review-slider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="box">
+                        <img src="images/pic1.png" alt="">
+                        <h3>Aisha Khan</h3>
+                        <p>The Naltar Valley & Lakes Tour was absolutely perfect! The jeep ride was thrilling, the pine forests were dense and refreshing, and the glacial blue water of the lakes was impossibly clear. The guide knew all the best viewpoints. We got incredible photos and truly felt like we were in a paradise in Gilgit-Baltistan. Five stars isn't enough.</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="box">
+                        <img src="images/pic2.png" alt="">
+                        <h3>Zahid Hussain</h3>
+                        <p>Seeing the Badshahi Mosque in Lahore in person was breathtaking. The tour guide was incredibly knowledgeable about Mughal architecture and brought the grand history to life, pointing out the intricate details of the frescoes and minarets. A truly moving and worthwhile experience for any history enthusiast.</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="box">
+                        <img src="images/pic3.png" alt="">
+                        <h3>Saba Ali</h3>
+                        <p>I was nervous about the drive through the Karakoram Highway (KKH), but the driver made me feel completely safe. Watching the sunrise over the massive mountains and the Indus River below was the most magical thing I've ever done. The perfect blend of excitement and serenity. Highly recommend this adventure!</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="box">
+                        <img src="images/pic4.png" alt="">
+                        <h3>Usman Tariq</h3>
+                        <p>The trip to the Mausoleum of Quaid-e-Azam (Mazar-e-Quaid) in Karachi was exactly as advertised. It's a busy site, but the security clearances organized by the tour made everything seamless and fast. The local restaurant we were taken to for authentic Sindhi Biryani for lunch was a huge highlight!</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+
+
+     <!-- contact section starts  -->
+     <section class="contact" id="contact">
+        <h1 class="heading">
+            <span>c</span>
+            <span>o</span>
+            <span>n</span>
+            <span>t</span>
+            <span>a</span>
+            <span>c</span>
+            <span>t</span>
+        </h1>
+
+        <div class="row">
+            <div class="image">
+                <img src="images/contact-img.svg" alt="">
+            </div>
+            <form action="" id="contactForm">
+                <div class="inputBox">
+                    <input type="text" placeholder="name" id="contactName" required>
+                    <input type="email" placeholder="email" id="contactEmail" required>
+                </div>
+                <div class="inputBox">
+                    <input type="number" placeholder="number" id="contactNumber" required>
+                    <input type="text" placeholder="subject" id="contactSubject" required>
+                </div>
+               <textarea placeholder="message" name="" id="contactMessage" cols="30" rows="10" required></textarea>
+               <input type="submit" class="btn" value="send message">
+            </form>
+        </div>
+
+     </section>
+     <!-- contact section ends  -->
+
+     <!-- Success Popup -->
+     <div class="popup-overlay" id="successPopup">
+         <div class="popup-container">
+             <div class="popup-icon">
+                 <i class="fas fa-check-circle"></i>
+             </div>
+             <h2 class="popup-title">Email Ready to Send!</h2>
+             <p class="popup-message">Your email client will open to send your message to us. Thank you for contacting Fly Beyond!</p>
+             <button class="popup-btn" onclick="closePopup()">Close</button>
+         </div>
+     </div>
+
+     <!-- brand section starts  -->
+     <section class="brand-container">
+
+<div class="brand-slider swiper">
+    <div class="swiper-wrapper">
+
+        <div class="swiper-slide"><img src="images/1.jpg" alt=""></div>
+        <div class="swiper-slide"><img src="images/2.jpg" alt=""></div>
+        <div class="swiper-slide"><img src="images/3.jpg" alt=""></div>
+        <div class="swiper-slide"><img src="images/4.jpg" alt=""></div>
+        <div class="swiper-slide"><img src="images/5.jpg" alt=""></div>
+        <div class="swiper-slide"><img src="images/6.jpg" alt=""></div>
+
+    </div>
+</div>
+
+         </div>
+
+     </section>
+
+     <!-- brand section ends  -->
+
+     <!-- footer section starts  -->
+     <section class="footer">
+
+        <div class="box-container">
+            <div class="box">
+                <h3>about us</h3>
+                <p>Our university talent festival platform, built with HTML, CSS, and JS, showcases student creativity and passion. Experience the future of campus talent!
+                <br><br>A collaborative university technology project.</p>
+            </div>
+            <div class="box">
+                <h3>branch locations</h3>
+                <a href="https://maps.app.goo.gl/1oD7f89jH9d78BeG8" target="_blank">Hyderabad</a>
+                <a href="https://maps.app.goo.gl/C1mHf1qjWx3EPJWD8" target="_blank">Lahore</a>
+                <a href="https://maps.app.goo.gl/G4ztji7SZ995jbVv6" target="_blank">Karachi</a>
+                <a href="https://maps.app.goo.gl/7VjLWUyMNW5m2fWU6" target="_blank">Islamabad</a>
+            </div>
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="#home">home</a>
+                <a href="#book">book</a>
+                <a href="#packages">packages</a>
+                <a href="#services">services</a>
+                <a href="#gallery">gallery</a>
+                <a href="#review">review</a>
+                <a href="#contact">contact</a>
+            </div>
+            <div class="box">
+                <h3>follow us</h3>
+                <a href="https://www.facebook.com/share/15icQvRasY/" target="_blank">facebook</a>
+                <a href="https://www.instagram.com/saad_m3mon?igsh=MWViNGt4Njh3a3F4aQ==" target="_blank">instagram</a>
+                <a href="https://x.com/Dev_SaadMemon?t=it7YVN67R0PvzaC_i8FzQw&s=09" target="_blank">twitter</a>
+                <a href="https://www.linkedin.com/in/saad-memon03" target="_blank">linkedin</a>
+                <a href="https://wa.me/+923138484171" target="_blank">WhatsApp</a>
+
+            </div>
+        </div>
+        <h1 class="credit">created with ❤️ by<span> Abdullah Owais & M. Saad Memon</span> | all rights reserved! </h1>
+     </section>
+     <!-- footer section ends -->
+
+
+
+
+
+    <!-- file swiper  -->
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <!-- Local Auth script (no backend needed) -->
+    <script src="js/auth-local.js"></script>
+    <!-- Auth Protection script -->
+    <script src="js/auth-protection.js"></script>
+    <!-- file js  -->
+    <script src="js/app.js"></script>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+    <button id="musicBtn" class="music-btn playing">
+        <span class="bar bar1"></span>
+        <span class="bar bar2"></span>
+        <span class="bar bar3"></span>
+    </button>
+    <audio id="bgMusic" src="images/music.m4a" loop></audio>
+</div>
+
+
+<script>
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // Read last saved state
+    let savedState = localStorage.getItem("musicState");
+
+    // Set initial state to "stopped" for first-time visitors
+    let isPlaying = savedState === "playing";
+
+    // Ensure the button reflects the "off" state on first load
+    updateUI();
+
+    let loaderFinished = false;
+
+    function updateUI() {
+        if (isPlaying) {
+            musicBtn.classList.remove("stopped");
+            musicBtn.classList.add("playing");
+        } else {
+            musicBtn.classList.remove("playing");
+            musicBtn.classList.add("stopped");
+        }
+    }
+
+    // Function called AFTER loader disappears
+    function startMusicAfterLoader() {
+        loaderFinished = true;
+        updateUI();
+
+        // If user wants audio ON:
+        if (isPlaying) {
+            // Wait 4 seconds before starting (first time)
+            setTimeout(() => {
+                music.play().catch(() => {
+                    console.log("Autoplay blocked. User must click once.");
+                });
+            }, 4000);
+        }
+    }
+
+    // User clicked the toggle button
+    musicBtn.addEventListener("click", () => {
+        if (isPlaying) {
+            music.pause();
+            isPlaying = false;
+            localStorage.setItem("musicState", "stopped");
+        } else {
+            music.play();
+            isPlaying = true;
+            localStorage.setItem("musicState", "playing");
+        }
+        updateUI();
+    });
+</script>
+
+
+</body>
+</html>

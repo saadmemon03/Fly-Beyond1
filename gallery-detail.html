@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Fly Beyond</title>
+    <!-- Font Google Link -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./CSS/all.min.css">
+    <!-- Gallery Styles -->
+    <link rel="stylesheet" href="./CSS/gallery-detail.css">
+    <link rel="shortcut icon" href="images/plane.avif" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="gallery-header">
+        <a href="index.html" class="logo"><span>F</span>ly <span>B</span>eyond</a>
+        <div class="header-controls">
+            <button class="back-btn" id="back-btn">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Gallery Container -->
+    <main class="gallery-container">
+        <div class="gallery-title">
+            <h1 id="gallery-title">Gallery Collection</h1>
+            <p id="gallery-description">Experience breathtaking moments from our curated destinations</p>
+        </div>
+
+        <!-- Masonry Gallery -->
+        <div class="gallery-masonry" id="gallery-masonry">
+            <!-- Images will be loaded here dynamically -->
+        </div>
+    </main>
+
+    <!-- Light Box Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-content">
+            <button class="lightbox-prev" id="lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <img src="" alt="" id="lightbox-image" class="lightbox-image">
+            <button class="lightbox-next" id="lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="lightbox-info">
+            <p id="lightbox-counter"></p>
+        </div>
+    </div>
+
+    <script src="./js/gallery-detail.js"></script>
+</body>
+</html>
